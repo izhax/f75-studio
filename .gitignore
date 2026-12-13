@@ -1,0 +1,19 @@
+# Build output
+.build/
+build/
+*.zip
+*.dmg
+dist/
+
+# Xcode / SwiftPM
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+
+# macOS
+.DS_Store
+
+# Never commit vendor binaries or decompiler output (see REVERSE_ENGINEERING_PLAN.md)
+re/
+*.exe

@@ -1,0 +1,57 @@
+name: Bug report
+description: Something doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please check the Known issues section of the README first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Lighting
+        2. Choose Breathing
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: F75 Studio version
+      description: F75 Studio menu → About F75 Studio.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 15.2, Apple Silicon
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: How the keyboard was connected
+      options: [Cable, 2.4 GHz receiver, Bluetooth, Not relevant]
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Keyboard model and layout
+      placeholder: AULA F75, ANSI (US)
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: For keyboard problems, paste the output of Keyboard → Diagnostics → Copy keyboard data.
+      render: text

@@ -1,0 +1,6 @@
+# Every change needs a review from the maintainer.
+*                         @izhax
+
+# Code that writes to the keyboard gets the strictest review.
+/Sources/F75Studio/Protocol/  @izhax
+/Sources/F75Studio/Device/    @izhax

@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest something new or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: Your idea for a solution. Alternatives you considered are welcome too.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where should it live?
+      options: [On the keyboard (works without the app), On the Mac (app running), Not sure]
