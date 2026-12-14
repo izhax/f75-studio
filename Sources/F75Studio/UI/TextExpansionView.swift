@@ -22,6 +22,8 @@ struct TextExpansionView: View {
                 }
             }
 
+            ExpansionStatus(count: store.expansions.filter(\.enabled).count)
+
             if store.expansions.isEmpty {
                 VStack(spacing: 8) {
                     Text("No expansions yet").font(.title3.weight(.semibold))
@@ -71,6 +73,11 @@ struct TextExpansionView: View {
             }
         }
         .padding(20)
+        // Pause while the editor is open so typing an abbreviation into it doesn't expand.
+        // Driven from this state rather than the sheet's onAppear/onDisappear, which macOS
+        // doesn't always call; a missed call would leave expansion paused for good.
+        .onChange(of: editing?.id) { id in engine.expansionsPaused = id != nil }
+        .onDisappear { engine.expansionsPaused = false }
         .sheet(item: $editing) { e in
             ExpansionEditor(expansion: e, isNew: isNew, otherAbbreviations: store.expansions.filter { $0.id != e.id }.map(\.abbreviation)) { saved in
                 store.update(saved)
@@ -147,13 +154,31 @@ struct ExpansionEditor: View {
         }
         .padding(24)
         .frame(width: 520)
-        .onAppear { engine.expansionsPaused = true }
-        .onDisappear { engine.expansionsPaused = false }
     }
 
     private var validationProblem: String? {
         if let p = TextExpansion.problem(with: expansion.abbreviation, others: otherAbbreviations) { return p }
         if expansion.expansion.isEmpty { return "Enter the text it expands to." }
         return nil
+    }
+}
+
+
+/// One line saying whether expansion is actually working right now, and if not, why.
+struct ExpansionStatus: View {
+    @EnvironmentObject var engine: ActionEngine
+    let count: Int
+
+    var body: some View {
+        let (icon, color, text): (String, Color, String) = {
+            if !engine.running { return ("exclamationmark.triangle.fill", .orange, "Off: needs Input Monitoring and Accessibility (see above).") }
+            if engine.expansionsPaused { return ("pause.circle.fill", .secondary, "Paused while the editor is open.") }
+            if count == 0 { return ("circle", .secondary, "On, but no expansions are turned on yet.") }
+            return ("checkmark.circle.fill", .green, "On: \(count) expansion\(count == 1 ? "" : "s") active in every app.")
+        }()
+        Label(text, systemImage: icon)
+            .font(.callout)
+            .foregroundStyle(color)
+            .accessibilityElement(children: .combine)
     }
 }

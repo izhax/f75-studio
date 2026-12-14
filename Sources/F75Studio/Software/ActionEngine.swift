@@ -75,7 +75,7 @@ final class ActionEngine: ObservableObject {
     /// While any are pending, the user's keys are queued behind them so nothing lands mid-expansion.
     private var pendingPosts = 0
     /// Set while the expansion editor is open, so typing an expansion doesn't expand itself.
-    var expansionsPaused = false {
+    @Published var expansionsPaused = false {
         didSet { expander.reset() }
     }
 
