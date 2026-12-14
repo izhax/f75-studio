@@ -66,7 +66,10 @@ struct TextExpansionView: View {
             Text("Type an abbreviation, then a space, Return, Tab or punctuation, and it is replaced in any app, including ones that skip macOS's own Text Replacements. It only fires at the start of a word and matches case exactly. Password fields are excluded by macOS. Recent typing is kept in memory only to spot abbreviations, and is never saved.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+                // Not fixedSize: when macOS works out the window's minimum size it squeezes the
+                // page to almost no width, and a paragraph that can't shrink then asks for
+                // thousands of points of height. That pushed the header and sidebar off screen.
+                .lineLimit(2...6)
 
             if !store.expansions.isEmpty {
                 ActionTestArea(hint: "Click in the box, type an abbreviation and a space, and watch it expand. The line below says what fired.")

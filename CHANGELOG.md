@@ -7,6 +7,8 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 ## [1.0.1] - 2026-12-14
 
 ### Fixed
+- The Text expansion page could ask for a window thousands of points tall, which pushed its
+  Add expansion button, the sidebar and the status bar off screen, so no expansion could be added.
 - Text expansion could stay paused after closing the expansion editor, so abbreviations stopped
   expanding until the app was restarted.
 
