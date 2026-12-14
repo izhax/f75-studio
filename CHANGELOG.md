@@ -4,6 +4,21 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-14
+
+### Fixed
+- The Text expansion page could ask for a window thousands of points tall, which pushed its
+  Add expansion button, the sidebar and the status bar off screen, so no expansion could be added.
+- Text expansion could stay paused after closing the expansion editor, so abbreviations stopped
+  expanding until the app was restarted.
+
+### Added
+- A status line on the Text expansion page that says whether expansion is on, paused, or waiting
+  for permissions.
+
+### Changed
+- The license and About box now credit "F75 Studio contributors".
+
 ## [1.0.0] - 2026-12-13
 
 First public release.
@@ -35,5 +50,6 @@ First public release.
 - Debounce, polling rate and onboard macros aren't supported yet.
 - The app isn't notarized, so the first launch needs right-click → Open.
 
-[Unreleased]: https://github.com/izhax/f75-studio/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/izhax/f75-studio/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/izhax/f75-studio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/izhax/f75-studio/releases/tag/v1.0.0

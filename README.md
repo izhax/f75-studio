@@ -95,10 +95,10 @@ As far as we know, AULA's own software doesn't offer these:
 
 ## Install
 
-**Download:** get `F75-Studio-1.0.0.zip` from the
+**Download:** get `F75-Studio-<version>.zip` from the
 [latest release](https://github.com/izhax/f75-studio/releases/latest), unzip it, and move
 **F75 Studio** to `/Applications`. Each release lists the file's SHA-256 checksum, so you can check
-your download with `shasum -a 256 F75-Studio-1.0.0.zip`.
+your download with `shasum -a 256 F75-Studio-<version>.zip`.
 
 **Or build it yourself** in about a minute:
 
@@ -385,4 +385,4 @@ contributors (MIT). This project is not affiliated with AULA.
 
 ## License
 
-[MIT](LICENSE) © 2026 Izhar Ahmed
+[MIT](LICENSE) © 2026 F75 Studio contributors
